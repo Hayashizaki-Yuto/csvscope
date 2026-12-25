@@ -1,0 +1,17 @@
+# Build outputs
+/build/
+/out/
+/cmake-build-*/
+
+# IDE and editor files
+/.vs/
+/.vscode/
+/.idea/
+*.user
+*.suo
+*.VC.db
+compile_commands.json
+
+# OS files
+.DS_Store
+Thumbs.db
