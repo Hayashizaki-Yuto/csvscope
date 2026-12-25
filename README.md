@@ -20,14 +20,14 @@
 - **规范 CSV 解析**：引号字段、转义引号、字段内换行、自定义分隔符、CRLF / LF / 裸 CR、UTF-8 BOM
 - **三种输出**：终端对齐表格、GitHub Markdown 表格、便于程序处理的 JSON
 - **UTF-8 友好**：中文列名的显示宽度对齐、按字符安全截断、JSON 正确转义
-- **工程化**：无第三方运行时依赖，CMake 构建，单元测试与 CLI 冒烟测试，三平台 GitHub Actions CI
+- **工程化**：无第三方运行时依赖，CMake 构建，单元测试与 CLI 冒烟测试，Windows / Linux GitHub Actions CI
 
 ## 快速开始
 
 ### 环境要求
 
 - CMake 3.16+
-- 支持 C++17 的编译器（需支持浮点 `std::from_chars`；CI 使用 Ubuntu、Windows、macOS 的最新托管镜像）
+- 支持 C++17 的编译器（需支持浮点 `std::from_chars`；CI 使用 Ubuntu、Windows 的最新托管镜像）
 
 ### 构建与测试
 
@@ -187,7 +187,7 @@ Get-Content data.csv | .\build\csvscope.exe --format json -
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-CI 会在 Ubuntu、Windows、macOS 三个平台执行配置、构建和全部测试，配置见 [.github/workflows/ci.yml](.github/workflows/ci.yml)。
+CI 会在 Ubuntu、Windows 两个平台执行配置、构建和全部测试，配置见 [.github/workflows/ci.yml](.github/workflows/ci.yml)。代码只依赖 C++17 标准库与 CMake，macOS 上也可使用 Clang 按相同命令构建；由于 GitHub 托管 macOS runner 的排队时间不稳定，暂未纳入默认矩阵。
 
 ## 当前边界
 
